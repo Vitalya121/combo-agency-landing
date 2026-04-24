@@ -1,0 +1,1372 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="ru"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-badge {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(195, 198, 215, 0.2);
+    }
+    .pulse-ring {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+        70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* --- Enhanced hover states --- */
+    .bento-card-hover {
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bento-card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+    }
+    @media (hover: none) {
+        .bento-card-hover:hover {
+            transform: none;
+            box-shadow: none;
+        }
+    }
+
+    @keyframes bounce-down {
+        0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+        40% {transform: translateY(10px);}
+        60% {transform: translateY(5px);}
+    }
+    .animate-bounce-slow {
+        animation: bounce-down 2.5s infinite;
+    }
+
+    /* --- Hero staggered entrance --- */
+    @keyframes fadeSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .hero-stagger {
+        opacity: 0;
+        animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-stagger-1 { animation-delay: 0.1s; }
+    .hero-stagger-2 { animation-delay: 0.3s; }
+    .hero-stagger-3 { animation-delay: 0.5s; }
+    .hero-stagger-4 { animation-delay: 0.7s; }
+    .hero-stagger-5 { animation-delay: 0.9s; }
+
+    /* --- Scroll-triggered reveal --- */
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* --- Hero floating blobs --- */
+    @keyframes floatBlob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+    .float-blob {
+        animation: floatBlob 8s ease-in-out infinite alternate;
+    }
+    .float-blob-alt {
+        animation: floatBlob 8s ease-in-out infinite alternate-reverse;
+    }
+
+    /* --- Hero noise overlay --- */
+    .hero-noise::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        pointer-events: none;
+    }
+
+    /* --- "Бесплатно" badge pulse --- */
+    @keyframes badgePulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+    .badge-pulse {
+        animation: badgePulse 2s ease-in-out infinite;
+    }
+    /* Cases Slider */
+    .cases-slider-wrapper { overflow: hidden; padding-bottom: 1rem; }
+    @keyframes sliderArrowPulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 4px 15px rgba(0,74,198,0.3); }
+        50% { transform: scale(1.1); box-shadow: 0 6px 25px rgba(0,74,198,0.5); }
+    }
+    .slider-arrow-pulse {
+        animation: sliderArrowPulse 2s ease-in-out infinite;
+    }
+    .slider-dot {
+        transition: all 0.3s ease;
+    }
+    .slider-dot.active {
+        background-color: var(--color-primary, #004ac6);
+        transform: scale(1.3);
+    }
+    .cases-slide {
+        opacity: 0.4;
+        transition: opacity 0.7s ease;
+    }
+    .cases-slide.active {
+        opacity: 1;
+    }
+
+    /* --- CTA button glow --- */
+    .cta-glow {
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cta-glow:hover {
+        box-shadow: 0 0 24px rgba(0, 74, 198, 0.35);
+    }
+
+    /* --- Chart bar animation --- */
+    .chart-bar {
+        transform-origin: bottom;
+        transform: scaleY(0);
+        transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chart-bar.animated {
+        transform: scaleY(1);
+    }
+
+    /* --- FAQ smooth accordion --- */
+    .faq-item {
+        border-bottom: 1px solid #e5e5e5;
+        border-radius: 0 !important;
+        background: transparent !important;
+    }
+    .faq-item:last-child {
+        border-bottom: none;
+    }
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, padding 0.3s ease;
+        padding-bottom: 0;
+    }
+    .faq-answer.open {
+        max-height: 500px;
+        padding-bottom: 1.5rem;
+    }
+    .faq-chevron {
+        transition: transform 0.3s ease;
+    }
+    .faq-chevron.rotated {
+        transform: rotate(180deg);
+    }
+
+    /* --- Floating label form --- */
+    .float-label-group {
+        position: relative;
+    }
+    .float-label-group label {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        transition: all 0.25s ease;
+        pointer-events: none;
+        color: #737686;
+        font-size: 0.875rem;
+        font-weight: 600;
+        background: transparent;
+        padding: 0 4px;
+    }
+    .float-label-group input:focus ~ label,
+    .float-label-group input:not(:placeholder-shown) ~ label {
+        top: 0;
+        transform: translateY(-50%);
+        font-size: 0.7rem;
+        color: #004ac6;
+        background: white;
+    }
+    .float-label-group input {
+        transition: all 0.3s ease;
+    }
+    .float-label-group input:focus {
+        background: white;
+        border-color: #004ac6;
+        border-width: 2px;
+        box-shadow: 0 0 0 3px rgba(0, 74, 198, 0.1);
+    }
+
+    /* --- Submit button states --- */
+    .submit-btn {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s ease;
+    }
+    .submit-btn .btn-text { transition: opacity 0.3s ease; }
+    .submit-btn .btn-spinner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .submit-btn.loading .btn-text { opacity: 0; }
+    .submit-btn.loading .btn-spinner { opacity: 1; }
+    .submit-btn.success { background: #006242 !important; }
+    .submit-btn.success .btn-text { opacity: 0; }
+    .submit-btn.success .btn-spinner { opacity: 1; }
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    .spinner-icon {
+        width: 24px;
+        height: 24px;
+        border: 3px solid rgba(255,255,255,0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+    }
+
+    /* --- Urgency "02" glow --- */
+    .urgency-number {
+        text-shadow: 0 0 30px rgba(0, 74, 198, 0.4), 0 0 60px rgba(0, 74, 198, 0.2);
+    }
+
+    /* --- Testimonial quote decoration --- */
+    .testimonial-card {
+        position: relative;
+    }
+    .testimonial-card::before {
+        content: '\201C';
+        position: absolute;
+        top: -8px;
+        left: 16px;
+        font-size: 5rem;
+        font-family: 'Inter', serif;
+        color: rgba(0, 74, 198, 0.07);
+        line-height: 1;
+        pointer-events: none;
+    }
+
+    /* --- Nav scroll state --- */
+    .nav-scrolled {
+        background: rgba(249, 249, 249, 0.95) !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* --- Mobile sticky CTA shadow --- */
+    .mobile-sticky-cta {
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* --- Slider transitions --- */
+
+    /* --- Focus ring for accessibility --- */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+        outline: 2px solid #004ac6;
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+
+    /* --- Reduced motion --- */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+        .reveal {
+            opacity: 1;
+            transform: none;
+        }
+        .hero-stagger {
+            opacity: 1;
+            animation: none;
+        }
+        .chart-bar {
+            transform: scaleY(1);
+        }
+    }
+
+    /* --- Hamburger menu --- */
+    .hamburger-bar {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #1a1c1c;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+    }
+    .hamburger.active .hamburger-bar:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active .hamburger-bar:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active .hamburger-bar:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+    .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+    }
+    .mobile-menu.open {
+        max-height: 300px;
+    }
+
+    /* --- Validation error --- */
+    .input-error {
+        border-color: #ba1a1a !important;
+        box-shadow: 0 0 0 3px rgba(186, 26, 26, 0.1) !important;
+    }
+    .error-msg {
+        color: #ba1a1a;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-top: 4px;
+        display: none;
+    }
+    .error-msg.show {
+        display: block;
+    }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-secondary-fixed-variant": "#38485d",
+                  "tertiary-fixed": "#6ffbbe",
+                  "secondary-container": "#d0e1fb",
+                  "primary": "#004ac6",
+                  "primary-fixed-dim": "#b4c5ff",
+                  "on-secondary": "#ffffff",
+                  "primary-fixed": "#dbe1ff",
+                  "surface-container-high": "#e8e8e8",
+                  "outline": "#737686",
+                  "outline-variant": "#c3c6d7",
+                  "on-error": "#ffffff",
+                  "on-background": "#1a1c1c",
+                  "surface": "#f9f9f9",
+                  "background": "#f9f9f9",
+                  "tertiary-container": "#007d55",
+                  "on-primary": "#ffffff",
+                  "error": "#ba1a1a",
+                  "inverse-on-surface": "#f0f1f1",
+                  "on-surface-variant": "#434655",
+                  "secondary-fixed-dim": "#b7c8e1",
+                  "surface-container": "#eeeeee",
+                  "secondary": "#505f76",
+                  "surface-variant": "#e2e2e2",
+                  "tertiary-fixed-dim": "#4edea3",
+                  "surface-dim": "#dadada",
+                  "on-secondary-fixed": "#0b1c30",
+                  "on-secondary-container": "#54647a",
+                  "primary-container": "#2563eb",
+                  "surface-bright": "#f9f9f9",
+                  "on-tertiary-fixed-variant": "#005236",
+                  "inverse-surface": "#2f3131",
+                  "on-tertiary-fixed": "#002113",
+                  "on-primary-fixed": "#00174b",
+                  "on-primary-fixed-variant": "#003ea8",
+                  "surface-container-lowest": "#ffffff",
+                  "on-tertiary": "#ffffff",
+                  "error-container": "#ffdad6",
+                  "inverse-primary": "#b4c5ff",
+                  "surface-container-low": "#f3f3f3",
+                  "on-primary-container": "#eeefff",
+                  "secondary-fixed": "#d3e4fe",
+                  "on-surface": "#1a1c1c",
+                  "on-error-container": "#93000a",
+                  "tertiary": "#006242",
+                  "surface-container-highest": "#e2e2e2",
+                  "surface-tint": "#0053db",
+                  "on-tertiary-container": "#bdffdb"
+          },
+          "borderRadius": {
+                  "DEFAULT": "1rem",
+                  "lg": "2rem",
+                  "xl": "3rem",
+                  "full": "9999px"
+          },
+          "fontFamily": {
+                  "headline": ["Inter"],
+                  "body": ["Inter"],
+                  "label": ["Inter"]
+          }
+        },
+      }
+    }
+</script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header id="main-nav" class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none transition-all duration-300">
+<nav class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+<div class="text-xl font-black text-slate-900 dark:text-white tracking-tighter" style="">Combo Agency</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-500 transition-colors duration-200" href="#process" style="">Процесс</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-500 transition-colors duration-200" href="#results" style="">Результаты</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-500 transition-colors duration-200" href="#reviews" style="">Отзывы</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-500 transition-colors duration-200" href="#faq" style="">Вопросы</a>
+</div>
+<!-- Hamburger menu for mobile -->
+<button class="md:hidden hamburger flex flex-col justify-center items-center gap-[5px] w-10 h-10 cursor-pointer" id="hamburger-btn" aria-label="Open navigation menu">
+    <span class="hamburger-bar"></span>
+    <span class="hamburger-bar"></span>
+    <span class="hamburger-bar"></span>
+</button>
+<button class="hidden md:block bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold scale-95 active:scale-90 transition-transform text-label-md cta-glow cursor-pointer" style="">
+            Бесплатный аудит
+        </button>
+</nav>
+<!-- Mobile menu dropdown -->
+<div class="mobile-menu md:hidden bg-surface/95 backdrop-blur-xl" id="mobile-menu">
+    <div class="flex flex-col px-6 py-4 gap-4 border-t border-outline-variant/20">
+        <a class="text-slate-600 font-medium hover:text-blue-500 transition-colors duration-200 py-2" href="#process">Process</a>
+        <a class="text-slate-600 font-medium hover:text-blue-500 transition-colors duration-200 py-2" href="#results">Results</a>
+        <a class="text-slate-600 font-medium hover:text-blue-500 transition-colors duration-200 py-2" href="#reviews">Reviews</a>
+        <a class="text-slate-600 font-medium hover:text-blue-500 transition-colors duration-200 py-2" href="#faq">FAQ</a>
+    </div>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center justify-center overflow-hidden px-6 hero-noise">
+<div class="absolute inset-0 z-0">
+<div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] float-blob"></div>
+<div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-tertiary/10 rounded-full blur-[120px] float-blob-alt"></div>
+</div>
+<div class="relative z-10 max-w-5xl text-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-badge mb-8 hero-stagger hero-stagger-1">
+<span class="flex h-2.5 w-2.5 rounded-full bg-tertiary pulse-ring"></span>
+<span class="text-label-md font-bold text-on-surface-variant uppercase tracking-wider" style="">Live: 47+ Строительных компаний в работе</span>
+</div>
+<h1 class="text-[clamp(2.5rem,8vw,5rem)] font-extrabold tracking-tighter leading-[0.9] mb-8 text-slate-900 hero-stagger hero-stagger-2" style="">
+                Масштабируем <span class="text-primary" style="">строительный</span> бизнес на Авито под ключ
+            </h1>
+<p class="text-on-surface-variant text-xl md:text-2xl max-w-2xl mx-auto mb-10 font-medium leading-relaxed hero-stagger hero-stagger-3" style="">
+                Превращаем ваш профиль в конвейер по генерации клиентов с гарантией в договоре.
+            </p>
+<div class="flex flex-col items-center gap-4 hero-stagger hero-stagger-4">
+<div class="relative group">
+<div class="absolute -top-4 -right-4 bg-tertiary text-white text-[10px] font-black px-2 py-1 rounded shadow-lg uppercase tracking-tighter badge-pulse" style="">Бесплатно</div>
+<a class="inline-block bg-primary text-on-primary px-10 py-5 rounded-full text-xl font-bold hover:bg-primary-container transition-all hover:shadow-xl hover:-translate-y-1 active:scale-95 cta-glow cursor-pointer" href="#contact" style="">
+                        Получить бесплатный разбор</a>
+</div>
+<p class="text-on-surface-variant text-sm font-medium opacity-70 hero-stagger hero-stagger-5" style="">
+                    Без обязательств · Займёт 15 минут</p>
+</div>
+</div>
+</section>
+<!-- Pains Section (Block 2: Боли ЦА) -->
+<section class="py-24 bg-surface-container-low px-6">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-[clamp(2rem,6vw,3.5rem)] font-extrabold tracking-tighter text-center mb-16 text-slate-900 reveal" style="">Знакомо?</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+<!-- Pain Card 1 -->
+<div class="bg-white p-10 rounded-lg shadow-sm border border-outline-variant/30 flex flex-col gap-6 bento-card-hover reveal cursor-pointer">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl" style="">trending_down</span>
+</div>
+<p class="text-xl font-bold text-slate-800 leading-snug" style="">Заявки то густо, то пусто — бригада простаивает, а потом не хватает рук</p>
+</div>
+<!-- Pain Card 2 -->
+<div class="bg-white p-10 rounded-lg shadow-sm border border-outline-variant/30 flex flex-col gap-6 bento-card-hover reveal cursor-pointer">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-error to-red-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl" style="">payments</span>
+</div>
+<p class="text-xl font-bold text-slate-800 leading-snug" style="">Тратите 15-20к на продвижение, а заявки дорогие и мусорные</p>
+</div>
+<!-- Pain Card 3 -->
+<div class="bg-white p-10 rounded-lg shadow-sm border border-outline-variant/30 flex flex-col gap-6 bento-card-hover reveal cursor-pointer">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-tertiary to-green-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl" style="">schedule</span>
+</div>
+<p class="text-xl font-bold text-slate-800 leading-snug" style="">Нет времени сидеть над объявлениями — нужно быть на объектах</p>
+</div>
+<!-- Pain Card 4 -->
+<div class="bg-white p-10 rounded-lg shadow-sm border border-outline-variant/30 flex flex-col gap-6 bento-card-hover reveal cursor-pointer">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl" style="">monitoring</span>
+</div>
+<p class="text-xl font-bold text-slate-800 leading-snug" style="">Конкуренты забирают клиентов с Авито — их объявления выше</p>
+</div>
+</div>
+<div class="text-center flex flex-col items-center reveal">
+<p class="text-2xl font-bold text-primary mb-6" style="">Мы решаем все 4 проблемы. Вот как это работает</p>
+<div class="animate-bounce-slow">
+<span class="material-symbols-outlined text-primary text-4xl" style="">arrow_downward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Process -->
+<section class="py-24 px-6 max-w-7xl mx-auto" id="process">
+<h2 class="text-headline-lg font-extrabold tracking-tighter mb-16 text-center reveal" style="">Ваш путь к лидерству в регионе</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px]">
+<!-- Step 1 -->
+<div class="md:col-span-2 bg-surface-container-lowest p-10 rounded-lg bento-card-hover flex flex-col justify-between group reveal cursor-pointer">
+<div class="flex justify-between items-start">
+<div class="bg-primary-fixed text-primary w-14 h-14 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" style="">edit_note</span>
+</div>
+<span class="text-surface-container-highest font-black text-6xl opacity-20" style="">01</span>
+</div>
+<div>
+<h3 class="text-2xl font-extrabold mb-2" style="">Оставляете заявку</h3>
+<p class="text-on-surface-variant max-w-md" style="">Заполняете простую форму. Мы связываемся с вами в течение 15 минут для первичного знакомства с вашим проектом.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-primary text-on-primary p-10 rounded-lg bento-card-hover flex flex-col justify-between reveal cursor-pointer">
+<div class="flex justify-between items-start">
+<div class="bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" style="">analytics</span>
+</div>
+<span class="text-white font-black text-6xl opacity-20" style="">02</span>
+</div>
+<div>
+<h3 class="text-2xl font-extrabold mb-2" style="">Проводим аудит</h3>
+<p class="text-primary-fixed text-sm" style="">Глубокий анализ конкурентов и ваших объявлений. Находим точки роста и скрытые ошибки.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-high p-10 rounded-lg bento-card-hover flex flex-col justify-between reveal cursor-pointer">
+<div class="flex justify-between items-start">
+<div class="bg-slate-900 text-white w-14 h-14 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" style="">map</span>
+</div>
+<span class="text-slate-900 font-black text-6xl opacity-10" style="">03</span>
+</div>
+<div>
+<h3 class="text-2xl font-extrabold mb-2 text-slate-900" style="">Даём план роста</h3>
+<p class="text-slate-600" style="">Пошаговая стратегия: от упаковки профиля до алгоритмов продвижения в 2026 году.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="md:col-span-2 bg-tertiary-container text-white p-10 rounded-lg bento-card-hover relative overflow-hidden flex flex-col justify-between reveal cursor-pointer">
+<div class="absolute right-0 bottom-0 w-64 h-64 bg-tertiary-fixed/20 rounded-full blur-3xl -mr-20 -mb-20"></div>
+<div class="flex justify-between items-start relative z-10">
+<div class="bg-white w-14 h-14 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-3xl" style="">rocket_launch</span>
+</div>
+<span class="text-white font-black text-6xl opacity-20" style="">04</span>
+</div>
+<div class="relative z-10">
+<h3 class="text-2xl font-extrabold mb-2" style="">Запускаем</h3>
+<p class="text-on-tertiary-container/80 max-w-lg" style="">Ежедневный мониторинг, коррекция ставок, публикация контента. Вы только принимаете звонки и закрываете сделки.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Results / Cases Summary -->
+<section class="bg-slate-900 py-24 text-white overflow-hidden" id="results">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="max-w-xl reveal">
+<h2 class="text-headline-lg font-extrabold tracking-tighter mb-4 text-white" style="">Результаты, которые говорят сами за себя</h2>
+<p class="text-slate-400 text-lg" style="">Мы не просто ведем Авито, мы строим систему продаж. Средний рост входящих заявок у наших клиентов — 400% за первый месяц.</p>
+</div>
+<div class="flex gap-4 reveal">
+<div class="bg-white/10 px-6 py-4 rounded-2xl border border-white/5">
+<div class="text-3xl font-black text-tertiary-fixed" data-counter data-target="4.9" data-suffix="/5" data-decimals="1" style="">0/5</div>
+<div class="text-xs font-bold uppercase opacity-60 tracking-wider" style="">Рейтинг клиентов</div>
+</div>
+<div class="bg-white/10 px-6 py-4 rounded-2xl border border-white/5">
+<div class="text-3xl font-black text-primary-fixed-dim" data-counter data-target="230" data-suffix=" млн ₽" data-decimals="0" style="">0 млн ₽</div>
+<div class="text-xs font-bold uppercase opacity-60 tracking-wider" style="">Принесли клиентам</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Case 1 -->
+<div class="bg-slate-800/50 rounded-lg p-8 border border-white/5 bento-card-hover reveal cursor-pointer">
+<div class="flex justify-between items-center mb-8">
+<div class="bg-slate-700/50 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider" style="">Дома из бруса, МСК</div>
+<div class="flex items-center text-tertiary-fixed gap-1">
+<span class="material-symbols-outlined text-sm" style="">trending_up</span>
+<span class="text-sm font-bold" style="">+840% рост</span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-12 items-center mb-8">
+<div class="text-center">
+<div class="text-slate-500 text-xs font-bold uppercase mb-2" style="">Было</div>
+<div class="text-4xl font-extrabold line-through opacity-40" style="">5 заявок</div>
+<div class="text-slate-500 text-sm mt-1" style="">в неделю</div>
+</div>
+<div class="hidden md:block">
+<span class="material-symbols-outlined text-4xl text-primary opacity-50" style="">arrow_forward</span>
+</div>
+<div class="text-center relative">
+<div class="text-tertiary-fixed text-xs font-bold uppercase mb-2" style="">Стало</div>
+<div class="text-6xl font-black text-white" data-counter data-target="47" data-suffix=" заявок" data-decimals="0" style="">0 заявок</div>
+<div class="text-tertiary-fixed text-sm mt-1 font-bold" style="">в неделю</div>
+</div>
+</div>
+<div class="h-32 w-full flex items-end gap-1 opacity-60 chart-container">
+<div class="bg-white/10 w-full rounded-t-sm h-[10%] chart-bar"></div>
+<div class="bg-white/10 w-full rounded-t-sm h-[15%] chart-bar"></div>
+<div class="bg-white/10 w-full rounded-t-sm h-[12%] chart-bar"></div>
+<div class="bg-primary w-full rounded-t-sm h-[40%] chart-bar"></div>
+<div class="bg-primary w-full rounded-t-sm h-[60%] chart-bar"></div>
+<div class="bg-primary w-full rounded-t-sm h-[85%] chart-bar"></div>
+<div class="bg-tertiary-fixed w-full rounded-t-sm h-[100%] chart-bar"></div>
+</div>
+</div>
+<!-- Case 2 -->
+<div class="bg-slate-800/50 rounded-lg p-8 border border-white/5 bento-card-hover reveal cursor-pointer">
+<div class="flex justify-between items-center mb-8">
+<div class="bg-slate-700/50 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider" style="">Металлоконструкции, СПБ</div>
+<div class="flex items-center text-tertiary-fixed gap-1">
+<span class="material-symbols-outlined text-sm" style="">trending_up</span>
+<span class="text-sm font-bold" style="">+310% ROI</span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-12 items-center mb-8">
+<div class="text-center">
+<div class="text-slate-500 text-xs font-bold uppercase mb-2" style="">Цена лида</div>
+<div class="text-4xl font-extrabold opacity-40" style="">1 450₽</div>
+</div>
+<div class="hidden md:block">
+<span class="material-symbols-outlined text-4xl text-primary opacity-50" style="">arrow_downward</span>
+</div>
+<div class="text-center">
+<div class="text-tertiary-fixed text-xs font-bold uppercase mb-2" style="">Оптимизация</div>
+<div class="text-6xl font-black text-white" data-counter data-target="420" data-suffix="₽" data-decimals="0" style="">0₽</div>
+<div class="text-tertiary-fixed text-sm mt-1 font-bold" style="">за лид</div>
+</div>
+</div>
+<div class="h-32 w-full flex items-end gap-1 opacity-60 chart-container">
+<div class="bg-error w-full rounded-t-sm h-[90%] chart-bar"></div>
+<div class="bg-error w-full rounded-t-sm h-[85%] chart-bar"></div>
+<div class="bg-white/20 w-full rounded-t-sm h-[60%] chart-bar"></div>
+<div class="bg-white/20 w-full rounded-t-sm h-[40%] chart-bar"></div>
+<div class="bg-white/20 w-full rounded-t-sm h-[35%] chart-bar"></div>
+<div class="bg-primary w-full rounded-t-sm h-[25%] chart-bar"></div>
+<div class="bg-tertiary-fixed w-full rounded-t-sm h-[20%] chart-bar"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Cases Fullscreen Slider -->
+<section class="py-24 bg-surface-container-lowest overflow-hidden" id="cases-slider-section">
+<div class="max-w-7xl mx-auto px-6 mb-12">
+<h2 class="text-4xl md:text-5xl font-black text-center tracking-tighter text-slate-900 reveal" style="">Вот только часть кейсов</h2>
+</div>
+<div class="cases-slider-wrapper relative">
+<!-- Slider Track -->
+<div class="cases-slider flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" id="cases-slider">
+<!-- Slide 1: Строительство домов -->
+<div class="cases-slide min-w-full px-4 md:px-8" data-slide="0">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div class="rounded-2xl overflow-hidden shadow-xl bg-white">
+<img alt="Строительство домов — кейс Авито" class="w-full h-auto" loading="lazy" src="bot/assets/cases/Бьюти-1.png">
+</div>
+<div class="flex flex-col justify-center py-6">
+<div class="inline-block bg-surface-container px-5 py-2 rounded-full text-sm font-bold text-slate-900 mb-6 w-fit">Строительство домов</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl">contact_phone</span>
+<div>
+<div class="text-2xl font-black text-slate-900">49 контактов/мес</div>
+</div>
+</div>
+</div>
+<blockquote class="text-on-surface-variant italic border-l-2 border-primary/20 pl-4 mb-8">
+"В нашей нише конкуренция высокая, но 49 целевых контактов в месяц — отличный результат. Каждая заявка целевая, конверсия в сделку выросла."
+</blockquote>
+<a href="#contact" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95 cursor-pointer min-h-[44px] w-fit">
+Хочу такие же результаты
+</a>
+</div>
+</div>
+</div>
+<!-- Slide 2: Мех. штукатурка -->
+<div class="cases-slide min-w-full px-4 md:px-8" data-slide="1">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div class="rounded-2xl overflow-hidden shadow-xl bg-white">
+<img alt="Механизированная штукатурка — кейс Авито" class="w-full h-auto" loading="lazy" src="bot/assets/cases/Бьюти-2.png">
+</div>
+<div class="flex flex-col justify-center py-6">
+<div class="inline-block bg-surface-container px-5 py-2 rounded-full text-sm font-bold text-slate-900 mb-6 w-fit">Механизированная штукатурка</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl">contact_phone</span>
+<div>
+<div class="text-2xl font-black text-slate-900">251 контакт/мес</div>
+<div class="text-sm text-on-surface-variant">107,6₽ за контакт</div>
+</div>
+</div>
+</div>
+<blockquote class="text-on-surface-variant italic border-l-2 border-primary/20 pl-4 mb-8">
+"251 контакт за месяц при цене 107₽ — такого результата у нас раньше не было. Поменяли всё: тексты, фото, время выкладки. Результат на лицо."
+</blockquote>
+<a href="#contact" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95 cursor-pointer min-h-[44px] w-fit">
+Хочу такие же результаты
+</a>
+</div>
+</div>
+</div>
+<!-- Slide 3: Ремонт квартир -->
+<div class="cases-slide min-w-full px-4 md:px-8" data-slide="2">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div class="rounded-2xl overflow-hidden shadow-xl bg-white">
+<img alt="Ремонт квартир — кейс Авито" class="w-full h-auto" loading="lazy" src="bot/assets/cases/Бьюти-3.png">
+</div>
+<div class="flex flex-col justify-center py-6">
+<div class="inline-block bg-surface-container px-5 py-2 rounded-full text-sm font-bold text-slate-900 mb-6 w-fit">Ремонт квартир</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl">contact_phone</span>
+<div>
+<div class="text-2xl font-black text-slate-900">84 контакта/мес</div>
+</div>
+</div>
+</div>
+<blockquote class="text-on-surface-variant italic border-l-2 border-primary/20 pl-4 mb-8">
+"До этого работали с частным авитологом, заявок почти не было. С ребятами вышли на стабильные 84 контакта в месяц. Окупаемость отличная."
+</blockquote>
+<a href="#contact" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95 cursor-pointer min-h-[44px] w-fit">
+Хочу такие же результаты
+</a>
+</div>
+</div>
+</div>
+<!-- Slide 4: Бани и беседки -->
+<div class="cases-slide min-w-full px-4 md:px-8" data-slide="3">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div class="rounded-2xl overflow-hidden shadow-xl bg-white">
+<img alt="Бани и беседки — кейс Авито" class="w-full h-auto" loading="lazy" src="bot/assets/cases/Бьюти-4.png">
+</div>
+<div class="flex flex-col justify-center py-6">
+<div class="inline-block bg-surface-container px-5 py-2 rounded-full text-sm font-bold text-slate-900 mb-6 w-fit">Бани и беседки</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl">contact_phone</span>
+<div>
+<div class="text-2xl font-black text-slate-900">122 контакта/мес</div>
+<div class="text-sm text-on-surface-variant">196,2₽ за контакт</div>
+</div>
+</div>
+</div>
+<blockquote class="text-on-surface-variant italic border-l-2 border-primary/20 pl-4 mb-8">
+"122 контакта при расходе 24 тыс. ₽ — каждый рубль вложенный в Авито вернулся кратно. Теперь работаем только с ними."
+</blockquote>
+<a href="#contact" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95 cursor-pointer min-h-[44px] w-fit">
+Хочу такие же результаты
+</a>
+</div>
+</div>
+</div>
+<!-- Slide 5: Натяжные потолки -->
+<div class="cases-slide min-w-full px-4 md:px-8" data-slide="4">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div class="rounded-2xl overflow-hidden shadow-xl bg-white">
+<img alt="Натяжные потолки — кейс Авито" class="w-full h-auto" loading="lazy" src="bot/assets/cases/Бьюти-5.png">
+</div>
+<div class="flex flex-col justify-center py-6">
+<div class="inline-block bg-surface-container px-5 py-2 rounded-full text-sm font-bold text-slate-900 mb-6 w-fit">Натяжные потолки</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl">contact_phone</span>
+<div>
+<div class="text-2xl font-black text-slate-900">234 контакта/мес</div>
+<div class="text-sm text-on-surface-variant">130,7₽ за контакт</div>
+</div>
+</div>
+</div>
+<blockquote class="text-on-surface-variant italic border-l-2 border-primary/20 pl-4 mb-8">
+"Рынок перегрет, но 234 контакта при цене 130₽ — отличный результат. Рост контактов +118% за месяц. Ребята нашли способ выделиться."
+</blockquote>
+<a href="#contact" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95 cursor-pointer min-h-[44px] w-fit">
+Хочу такие же результаты
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slider Navigation (outside overflow wrapper) -->
+<div class="flex items-center justify-center gap-6 mt-8 pb-4 px-6">
+<button class="slider-prev w-14 h-14 rounded-full bg-white shadow-lg flex items-center justify-center cursor-pointer hover:bg-surface-container-low transition-all active:scale-90 min-h-[44px]" aria-label="Предыдущий кейс">
+<span class="material-symbols-outlined text-2xl text-slate-700">chevron_left</span>
+</button>
+<div class="flex gap-3" id="slider-dots">
+<button class="slider-dot w-3 h-3 rounded-full bg-primary transition-all cursor-pointer" data-dot="0" aria-label="Кейс 1"></button>
+<button class="slider-dot w-3 h-3 rounded-full bg-outline-variant/40 transition-all cursor-pointer" data-dot="1" aria-label="Кейс 2"></button>
+<button class="slider-dot w-3 h-3 rounded-full bg-outline-variant/40 transition-all cursor-pointer" data-dot="2" aria-label="Кейс 3"></button>
+<button class="slider-dot w-3 h-3 rounded-full bg-outline-variant/40 transition-all cursor-pointer" data-dot="3" aria-label="Кейс 4"></button>
+<button class="slider-dot w-3 h-3 rounded-full bg-outline-variant/40 transition-all cursor-pointer" data-dot="4" aria-label="Кейс 5"></button>
+</div>
+<button class="slider-next w-14 h-14 rounded-full bg-primary shadow-lg flex items-center justify-center cursor-pointer hover:bg-primary-container transition-all active:scale-90 slider-arrow-pulse min-h-[44px]" aria-label="Следующий кейс">
+<span class="material-symbols-outlined text-2xl text-white">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24 bg-surface px-6" id="reviews">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-headline-lg font-extrabold tracking-tighter mb-16 text-center reveal" style="">Что говорят о нас клиенты</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-white p-8 rounded-lg shadow-sm border border-outline-variant/30 flex flex-col justify-between testimonial-card reveal bento-card-hover cursor-pointer">
+<p class="text-on-surface-variant italic mb-8" style="">"Работали с тремя агентствами, пока не пришли сюда. Разница колоссальная: здесь реально понимают специфику стройки, а не просто клепают объявления"</p>
+<div class="flex items-center gap-4">
+<img alt="" class="w-12 h-12 rounded-full object-cover" loading="lazy" data-alt="professional portrait of a middle-aged male executive in construction industry with confident expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOlEBXZVUFjpY-iZqt5kOzO2tPYINRtw9Aa_oRQ6HCWZFZ10qFLU02_VcTsi4PD7ODVu733nCqlgoO_9GMa8-fAE1Yyv-OhJzyHn2OCjoUxSuD6z67x1JwC8w3BaWkAh7GEfVMKHB6MjKylWJqK9oBh841BDxj-5TNvj6GrA4YAFW3dfO_MZe9tzkgRf51VNFbUgumFU_btCJGgDcXSz_tvn6woZFWxFM9BWc5iolJgLNpDnNTuzytwT76FixcwAbiFvuKklUEybTs" style="">
+<div>
+<div class="font-bold" style="">Алексей Волков</div>
+<div class="text-xs text-on-surface-variant" style="">Основатель "СпецСтрой-М"</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-white p-8 rounded-lg shadow-sm border border-outline-variant/30 flex flex-col justify-between testimonial-card reveal bento-card-hover cursor-pointer">
+<p class="text-on-surface-variant italic mb-8" style="">"В первый же месяц получили заказов на 12 млн. Настройка была быстрой, Помогли с аналитикой. Теперь расширяемся на соседние регионы."</p>
+<div class="flex items-center gap-4">
+<img alt="" class="w-12 h-12 rounded-full object-cover" loading="lazy" data-alt="close-up of a smiling male professional in outdoor business setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVpyxeOLoQ74JCdPxzHpYrHrzzhkhvGcpojYiuquOCPKNf6r-rEX60IQhwHAN5R6tf6l6zONOieutTn2vxmbRvtU_vj7BSX6ff1qVgHzYil8NpIzwM0S4MFoQ1U6zkmW2nGrWRtnn40OoZ4bJOY46A_Zx0jytl3Q5TIjMW4LQfje-frEOVzHPnm_mGzZL_UYSabZqFVXlsLxbPkfWw2DcV3FX3XfY0AsezXB8DypamvlFdTNkXPzLNk0Yb5OyhFp2HMSa3ddI4Udh3" style="">
+<div>
+<div class="font-bold" style="">Михаил Котов</div>
+<div class="text-xs text-on-surface-variant" style="">CEO "Дом Мечты"</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-white p-8 rounded-lg shadow-sm border border-outline-variant/30 flex flex-col justify-between testimonial-card reveal bento-card-hover cursor-pointer">
+<p class="text-on-surface-variant italic mb-8" style="">"Для меня важно, чтобы маркетинг реально давал результат. Ребята взяли всё на себя: от фото контента до ответов клиентам. Рекомендую!"</p>
+<div class="flex items-center gap-4">
+<img alt="" class="w-12 h-12 rounded-full object-cover" loading="lazy" data-alt="portrait of a professional female project manager in construction with friendly yet authoritative presence" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuG5DYE0seqFLsisK8e8mso2uFWOXV4DwXlUM-7vrn9q3OFu2SBgfewqmRHOP8agCkjJSge2WT7WEfW2j0GRqc5NrdebIj4PsjU9avEa0BwnN8HDk4mBhQPTyQnvYpgLBxnxWL7xPA2fYC_FmpMxLpSFu1PNnYemBvCU0h-2D4XnZ3lQ7gMjmhFSvHn_iDktM-TMOXQSQBvXUaDjNNmrl-GZOqzQeGayoV0A-aKOjdPExf5b3t7J7qgzOU38f9LIwjj9Xkj6lpeDj2" style="">
+<div>
+<div class="font-bold" style="">Мария Потапова</div>
+<div class="text-xs text-on-surface-variant" style="">Маркетолог "Альянс Монолит"</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Urgency Block -->
+<section class="max-w-7xl mx-auto px-6 mb-24">
+<div class="bg-primary-container rounded-xl p-12 text-on-primary-container relative overflow-hidden flex flex-col items-center text-center reveal">
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-tertiary/20 rounded-full blur-3xl"></div>
+<h3 class="text-3xl md:text-5xl font-black mb-6 relative z-10">Внимание! Прописываем гарантии в договоре. Получили меньше 7 заявок за неделю — возвращаем деньги.</h3>
+<div class="w-16 border-t-2 border-white/30 my-8 relative z-10"></div>
+<p class="text-xl opacity-90 max-w-2xl mb-10 relative z-10">Полный фокус на вашем проекте. Чтобы сохранить качество и глубину проработки каждого проекта, мы берем не более 2 новых клиентов в месяц.</p>
+<div class="flex flex-col sm:flex-row items-center gap-8 relative z-10">
+<div class="bg-white/20 backdrop-blur-md px-8 py-4 rounded-2xl border border-white/30">
+<div class="text-5xl font-black mb-1 urgency-number" data-counter data-target="2" data-suffix="" data-decimals="0" data-prefix="0">00</div>
+<div class="text-xs font-bold uppercase tracking-tighter">Места осталось</div>
+</div>
+<div class="flex flex-col items-center sm:items-start text-left">
+<div class="flex -space-x-4 mb-2">
+<img alt="" class="w-10 h-10 rounded-full border-2 border-primary-container" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFlNU6nXFcmK0pxXQ0spWRP88evMK3bTMafoth0hzuPfLH1SkPWsU-DPKhkzIgxRndHLtxrpHxIW-KX9cTNV7389QIbBw9LcqoC5tiQRa8cjn6OMj5NR11qggypLq7z7ZR6Cs6Yli1qBTTJ_MpX5sIsXa3L4blL8FCzwFjjXDsVawbryqyiOkcTCTNPuDY8eiVQNDoABi-ougqEFgWwo281CmtAAV2kGKD-yIaNqgX6_uC-geRaEZkvVs1fNXCFv638W7x1a2T9orc">
+<img alt="" class="w-10 h-10 rounded-full border-2 border-primary-container" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWoff-T9e4wCO2S7T9jmvmTLUkITqtvBiQNCZsIYAy3dBGZXZkZ5nixuxJhDMbtQqm5GlEIjf90olO6DsiSwGVu6IcbdbijmVyU0FmSGiWb8wW5F6Svr4kDXPZqQii6F-yPG61VsLf9t-t_PWyvsBa7D6NED-7gtjpbo6_6lFRXrZ_R9p_-84WlogYiR1NXuhHWmVvdWXoVIS8gCII3RoxvcXfgKOPv5_jNYbfi7V5Z5I-j5E861tctdbtDJsj9K2vrmzjXBoPUKsf">
+<img alt="" class="w-10 h-10 rounded-full border-2 border-primary-container" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAopG-pkxoJVmgouInwDGL9a83WbJhouYUmCMdyZN56MHZwPYQVNOvETLKTnzIKSkWc8DfxnskXd9eUoktYZWCfT69MIK9trTT20b6zFeZEGMW73M32OvrlKafIE4hWBoKu1RJJlS3fGwzELxqGtn0QgijwUE7O86_M9Sm4z9fv4CHIV4Pqq0x0zsE02tjU9Y83gz-c2hqgFJx9oUNYguf_V4dTDEiPKt6PcxpIIhYawbJn6ftbzqdOMH5nSfYy3P34S2BZJWUXIOJX">
+<div class="w-10 h-10 rounded-full bg-tertiary flex items-center justify-center text-xs font-bold">+12</div>
+</div>
+<p class="text-sm font-medium">Смотрят эту страницу сейчас</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-24 bg-surface-container-low" id="faq">
+<div class="max-w-3xl mx-auto px-6">
+<h2 class="text-headline-lg font-extrabold tracking-tighter mb-12 text-center reveal" style="">Часто задаваемые вопросы</h2>
+<div class="space-y-3" id="faq-list">
+<div class="faq-item overflow-hidden reveal">
+<button class="faq-toggle flex justify-between items-center px-6 py-5 cursor-pointer w-full text-left min-h-[44px]" aria-expanded="false">
+<span class="font-bold text-lg">Как быстро я увижу первые заявки?</span>
+<span class="material-symbols-outlined faq-chevron transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-answer px-6 pb-6 text-on-surface-variant leading-relaxed">
+Обычно первые обращения начинают поступать уже через 48-72 часа после запуска первых объявлений и прохождения модерации. Пик результативности достигается ко второй неделе работы, когда алгоритмы Авито "обучаются" на вашу аудиторию.
+</div>
+</div>
+<div class="faq-item overflow-hidden reveal">
+<button class="faq-toggle flex justify-between items-center px-6 py-5 cursor-pointer w-full text-left min-h-[44px]" aria-expanded="false">
+<span class="font-bold text-lg">У меня уже был авитолог — не помогло. Чем вы отличаетесь?</span>
+<span class="material-symbols-outlined faq-chevron transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-answer px-6 pb-6 text-on-surface-variant leading-relaxed">
+Мы отличаемся глубокой экспертизой именно в строительной нише. В то время как обычные авитологи просто «постят объявления», мы внедряем комплексный подход: от профессиональной упаковки профиля до аналитики ROI. Мы знаем всю «внутрянку» стройки, понимаем боли ваших клиентов. К тому же мы гарантируем результат в договоре.
+</div>
+</div>
+<div class="faq-item overflow-hidden reveal">
+<button class="faq-toggle flex justify-between items-center px-6 py-5 cursor-pointer w-full text-left min-h-[44px]" aria-expanded="false">
+<span class="font-bold text-lg">Я и сам могу разместить объявления — зачем платить?</span>
+<span class="material-symbols-outlined faq-chevron transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-answer px-6 pb-6 text-on-surface-variant leading-relaxed">
+Авито в 2026 году — это сложная экосистема с динамическими алгоритмами. Самостоятельное размещение часто ведет к сливу бюджета на неэффективные услуги продвижения. Мы берем на себя профессиональную упаковку, ежедневное управление ставками и фильтрацию мусорных заявок. Это экономит ваше время и снижает стоимость целевого лида в 2-4 раза по сравнению с любительским подходом.
+</div>
+</div>
+<div class="faq-item overflow-hidden reveal">
+<button class="faq-toggle flex justify-between items-center px-6 py-5 cursor-pointer w-full text-left min-h-[44px]" aria-expanded="false">
+<span class="font-bold text-lg">Что входит в стоимость? Нужно ли доп. платить за продвижение на Авито?</span>
+<span class="material-symbols-outlined faq-chevron transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-answer px-6 pb-6 text-on-surface-variant leading-relaxed">
+Наша комиссия включает работу команды экспертов: разработку стратегии, создание контента (фото/тексты), ежедневный постинг и мониторинг. Рекламный бюджет на платные услуги продвижения самого Авито оплачивается отдельно. Мы рассчитываем необходимый бюджет индивидуально под ваш город и конкуренцию в нише, чтобы обеспечить максимальную окупаемость.
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-24 px-6" id="contact">
+<div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="reveal">
+<h2 class="text-4xl md:text-5xl font-extrabold tracking-tighter mb-6" style="">Готовы стать лидером в своей нише в регионе?</h2>
+<p class="text-xl text-on-surface-variant mb-8" style="">Заполните форму, и мы подготовим для вас персональный аудит с расчетом стоимости заявки в вашей нише.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 font-medium" style="">
+<span class="material-symbols-outlined text-tertiary" style="">check_circle</span>
+                        Бесплатный расчет бюджета
+                    </li>
+<li class="flex items-center gap-3 font-medium" style="">
+<span class="material-symbols-outlined text-tertiary" style="">check_circle</span>
+                        Анализ 5 главных конкурентов
+                    </li>
+<li class="flex items-center gap-3 font-medium" style="">
+<span class="material-symbols-outlined text-tertiary" style="">check_circle</span>
+                        План захвата рынка на 3 месяца
+                    </li>
+</ul>
+</div>
+<div class="bg-white p-10 rounded-lg shadow-xl border border-outline-variant/30 reveal">
+<form id="contact-form" class="space-y-6" novalidate>
+<div class="float-label-group">
+<input id="form-name" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-low outline-none" placeholder=" " type="text" required>
+<label for="form-name">Ваше имя</label>
+<div class="error-msg" id="name-error">Пожалуйста, введите ваше имя</div>
+</div>
+<div class="float-label-group">
+<input id="form-phone" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-low outline-none" placeholder=" " type="tel" required>
+<label for="form-phone">Телефон</label>
+<div class="error-msg" id="phone-error">Пожалуйста, введите ваш телефон</div>
+</div>
+<button id="submit-btn" class="submit-btn w-full bg-primary text-on-primary py-5 rounded-full font-black text-lg hover:bg-primary-container active:scale-95 cta-glow cursor-pointer min-h-[44px]" type="submit" style="">
+    <span class="btn-text">Получить диагностику</span>
+    <span class="btn-spinner"><span class="spinner-icon"></span></span>
+</button>
+<p class="text-center text-[10px] text-on-surface-variant opacity-60" style="">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full rounded-t-[2rem]">
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-8 max-w-7xl mx-auto">
+<div class="mb-8 md:mb-0">
+<div class="text-lg font-black text-slate-900 dark:text-white mb-2" style="">Combo Agency</div>
+<p class="text-label-md font-medium text-slate-500 dark:text-slate-400" style="">© 2026 Combo Agency. Все права защищены. Продвижение строительного бизнеса на Авито.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6 text-label-md font-medium">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#" style="">Политика конфиденциальности</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#" style="">Условия использования</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#" style="">Правила Авито</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#" style="">Связаться с нами</a>
+</div>
+</div>
+</footer>
+<!-- Mobile Sticky CTA -->
+<div class="md:hidden fixed bottom-0 left-0 w-full p-4 z-[100] bg-white/80 backdrop-blur-lg border-t border-outline-variant/20 mobile-sticky-cta">
+<a class="flex items-center justify-center gap-2 w-full bg-primary text-on-primary py-4 rounded-full font-bold shadow-lg min-h-[44px] cta-glow cursor-pointer" href="#contact" style="">
+<span class="material-symbols-outlined" style="">bolt</span>
+        Бесплатная диагностика
+    </a>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    // Check for reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ==========================================
+    // 1. Scroll-Triggered Reveal Animations
+    // ==========================================
+    function initRevealAnimations() {
+        if (prefersReducedMotion) {
+            document.querySelectorAll('.reveal').forEach(el => {
+                el.classList.add('visible');
+            });
+            return;
+        }
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const parent = entry.target;
+                    const siblings = parent.parentElement ?
+                        Array.from(parent.parentElement.querySelectorAll(':scope > .reveal')) : [];
+                    const index = siblings.indexOf(parent);
+                    const delay = index >= 0 ? index * 90 : 0;
+
+                    setTimeout(() => {
+                        parent.classList.add('visible');
+                    }, delay);
+
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+    }
+
+    // ==========================================
+    // 2. Counter Animations
+    // ==========================================
+    function animateCounter(el) {
+        if (el.dataset.animated) return;
+        el.dataset.animated = 'true';
+
+        const target = parseFloat(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        const decimals = parseInt(el.dataset.decimals) || 0;
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function easeOutExpo(t) {
+            return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+        }
+
+        function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easedProgress = easeOutExpo(progress);
+            const current = easedProgress * target;
+
+            let display = decimals > 0 ? current.toFixed(decimals) : Math.round(current).toString();
+            if (prefix) display = prefix + display;
+            el.textContent = display + suffix;
+
+            if (progress < 1) {
+                requestAnimationFrame(update);
+            }
+        }
+
+        if (prefersReducedMotion) {
+            let display = decimals > 0 ? target.toFixed(decimals) : Math.round(target).toString();
+            if (prefix) display = prefix + display;
+            el.textContent = display + suffix;
+            return;
+        }
+
+        requestAnimationFrame(update);
+    }
+
+    function initCounters() {
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('[data-counter]').forEach(el => {
+            counterObserver.observe(el);
+        });
+    }
+
+    // ==========================================
+    // 3. Chart Bar Animations
+    // ==========================================
+    function initChartBars() {
+        if (prefersReducedMotion) {
+            document.querySelectorAll('.chart-bar').forEach(bar => {
+                bar.classList.add('animated');
+            });
+            return;
+        }
+
+        const chartObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bars = entry.target.querySelectorAll('.chart-bar');
+                    bars.forEach((bar, i) => {
+                        setTimeout(() => {
+                            bar.classList.add('animated');
+                        }, i * 120);
+                    });
+                    chartObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.chart-container').forEach(container => {
+            chartObserver.observe(container);
+        });
+    }
+
+    // ==========================================
+    // 4. Nav Scroll Effect
+    // ==========================================
+    function initNavScroll() {
+        const nav = document.getElementById('main-nav');
+        if (!nav) return;
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    if (window.scrollY > 100) {
+                        nav.classList.add('nav-scrolled');
+                    } else {
+                        nav.classList.remove('nav-scrolled');
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+    }
+
+    // ==========================================
+    // 5. FAQ Accordion
+    // ==========================================
+    function initFAQ() {
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const toggle = item.querySelector('.faq-toggle');
+            const answer = item.querySelector('.faq-answer');
+            const chevron = item.querySelector('.faq-chevron');
+
+            // Set initial max-height for the open item
+            if (answer.classList.contains('open')) {
+                requestAnimationFrame(() => {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                });
+            }
+
+            toggle.addEventListener('click', () => {
+                const isOpen = answer.classList.contains('open');
+
+                // Close all other items (accordion behavior)
+                faqItems.forEach(other => {
+                    if (other !== item) {
+                        const otherAnswer = other.querySelector('.faq-answer');
+                        const otherChevron = other.querySelector('.faq-chevron');
+                        const otherToggle = other.querySelector('.faq-toggle');
+                        otherAnswer.style.maxHeight = '0';
+                        otherAnswer.classList.remove('open');
+                        otherChevron.classList.remove('rotated');
+                        otherToggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                if (isOpen) {
+                    answer.style.maxHeight = '0';
+                    answer.classList.remove('open');
+                    chevron.classList.remove('rotated');
+                    toggle.setAttribute('aria-expanded', 'false');
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    answer.classList.add('open');
+                    chevron.classList.add('rotated');
+                    toggle.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    }
+
+    // ==========================================
+    // 6. Form Validation & Submit States
+    // ==========================================
+    function initForm() {
+        const form = document.getElementById('contact-form');
+        if (!form) return;
+
+        const nameInput = document.getElementById('form-name');
+        const phoneInput = document.getElementById('form-phone');
+        const nameError = document.getElementById('name-error');
+        const phoneError = document.getElementById('phone-error');
+        const submitBtn = document.getElementById('submit-btn');
+
+        function clearError(input, errorEl) {
+            input.classList.remove('input-error');
+            errorEl.classList.remove('show');
+        }
+
+        nameInput.addEventListener('input', () => clearError(nameInput, nameError));
+        phoneInput.addEventListener('input', () => clearError(phoneInput, phoneError));
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let valid = true;
+
+            if (!nameInput.value.trim()) {
+                nameInput.classList.add('input-error');
+                nameError.classList.add('show');
+                valid = false;
+            }
+
+            if (!phoneInput.value.trim()) {
+                phoneInput.classList.add('input-error');
+                phoneError.classList.add('show');
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            // Loading state
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            // Simulate submission
+            setTimeout(() => {
+                submitBtn.classList.remove('loading');
+                submitBtn.classList.add('success');
+                submitBtn.querySelector('.btn-spinner').innerHTML = '<span class="material-symbols-outlined text-white text-3xl">check</span>';
+
+                setTimeout(() => {
+                    submitBtn.classList.remove('success');
+                    submitBtn.querySelector('.btn-spinner').innerHTML = '<span class="spinner-icon"></span>';
+                    submitBtn.querySelector('.btn-text').textContent = 'Отправлено!';
+                    submitBtn.disabled = false;
+                    form.reset();
+                }, 1500);
+            }, 2000);
+        });
+    }
+
+    // ==========================================
+    // 7. Cases Slider
+    // ==========================================
+    function initCasesSlider() {
+        const slider = document.getElementById('cases-slider');
+        const slides = document.querySelectorAll('.cases-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevBtn = document.querySelector('.slider-prev');
+        const nextBtn = document.querySelector('.slider-next');
+        if (!slider || slides.length === 0) return;
+
+        let current = 0;
+        const total = slides.length;
+
+        function goTo(index) {
+            if (index < 0) index = total - 1;
+            if (index >= total) index = 0;
+            current = index;
+            slider.style.transform = `translateX(-${current * 100}%)`;
+            slides.forEach((s, i) => s.classList.toggle('active', i === current));
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === current);
+                if (i === current) {
+                    d.classList.remove('bg-outline-variant/40');
+                    d.classList.add('bg-primary');
+                } else {
+                    d.classList.remove('bg-primary');
+                    d.classList.add('bg-outline-variant/40');
+                }
+            });
+        }
+
+        prevBtn?.addEventListener('click', () => goTo(current - 1));
+        nextBtn?.addEventListener('click', () => goTo(current + 1));
+        dots.forEach(dot => dot.addEventListener('click', () => goTo(parseInt(dot.dataset.dot))));
+
+        // Swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        slider.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        slider.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                diff > 0 ? goTo(current + 1) : goTo(current - 1);
+            }
+        }, { passive: true });
+
+        // Auto-play (pause on hover)
+        let autoPlay = setInterval(() => goTo(current + 1), 6000);
+        const wrapper = document.querySelector('.cases-slider-wrapper');
+        wrapper?.addEventListener('mouseenter', () => clearInterval(autoPlay));
+        wrapper?.addEventListener('mouseleave', () => {
+            autoPlay = setInterval(() => goTo(current + 1), 6000);
+        });
+
+        goTo(0);
+    }
+
+    // ==========================================
+    // 8. Hamburger Menu
+    // ==========================================
+    function initHamburger() {
+        const btn = document.getElementById('hamburger-btn');
+        const menu = document.getElementById('mobile-menu');
+        if (!btn || !menu) return;
+
+        btn.addEventListener('click', () => {
+            btn.classList.toggle('active');
+            menu.classList.toggle('open');
+        });
+
+        // Close menu when a link is clicked
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                btn.classList.remove('active');
+                menu.classList.remove('open');
+            });
+        });
+    }
+
+    // ==========================================
+    // Initialize everything on DOMContentLoaded
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+        initRevealAnimations();
+        initCounters();
+        initChartBars();
+        initNavScroll();
+        initFAQ();
+        initForm();
+        initCasesSlider();
+        initHamburger();
+    });
+})();
+</script>
+</body></html>
