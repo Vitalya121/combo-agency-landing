@@ -168,11 +168,13 @@
         max-height: 0;
         overflow: hidden;
         transition: max-height 0.4s ease, padding 0.3s ease;
-        padding-bottom: 0;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
     }
     .faq-answer.open {
         max-height: 500px;
-        padding-bottom: 1.5rem;
+        padding-top: 0 !important;
+        padding-bottom: 1.5rem !important;
     }
     .faq-chevron {
         transition: transform 0.3s ease;
@@ -355,6 +357,239 @@
     }
     .error-msg.show {
         display: block;
+    }
+
+    /* ============================================ */
+    /* MOBILE OVERRIDES (max-width: 767px)          */
+    /* ============================================ */
+    @media (max-width: 767px) {
+
+        /* --- 13. Global mobile fixes --- */
+        body {
+            overflow-x: hidden;
+            padding-bottom: 80px; /* space for sticky CTA */
+        }
+        button, a, input, select, textarea, [role="button"] {
+            touch-action: manipulation;
+            min-height: 44px;
+        }
+
+        /* Reduce section vertical padding globally */
+        section {
+            padding-top: 3rem !important;  /* py-12 */
+            padding-bottom: 3rem !important;
+        }
+
+        /* --- 1. Hero section --- */
+        .hero-noise {
+            min-height: auto !important;
+        }
+        .hero-noise > .relative.z-10 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .hero-noise h1 {
+            font-size: clamp(2rem, 7vw, 3rem) !important;
+        }
+        .hero-noise p.text-xl {
+            font-size: 1.125rem !important; /* text-lg */
+        }
+        .hero-noise .relative.group > a {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        .hero-noise .relative.group {
+            width: 100%;
+        }
+        /* Бесплатно badge reposition */
+        .badge-pulse {
+            position: static !important;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            margin-top: 0.25rem;
+        }
+        .hero-noise .flex.flex-col.items-center.gap-4 .relative.group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* Float blobs: reduce size on mobile to prevent overflow */
+        .float-blob, .float-blob-alt {
+            width: 250px !important;
+            height: 250px !important;
+        }
+
+        /* --- 2. Pain cards section --- */
+        .bg-surface-container-low .bg-white.p-10 {
+            padding: 1.5rem !important; /* p-6 */
+        }
+        .bg-surface-container-low .bg-white .text-xl {
+            font-size: 1.125rem !important; /* text-lg */
+        }
+
+        /* --- 3. Process bento grid --- */
+        #process .grid {
+            grid-auto-rows: auto !important;
+        }
+        #process .grid > div {
+            padding: 1.5rem !important; /* p-6 */
+        }
+        /* Step numbers (01/02/03/04) — reduce on mobile */
+        #process .text-6xl {
+            font-size: 2.5rem !important;
+        }
+
+        /* --- 4. Dark results section --- */
+        #results .flex.gap-4.reveal {
+            flex-direction: column;
+            width: 100%;
+        }
+        #results .flex.gap-4.reveal > div {
+            width: 100%;
+        }
+        /* Case cards: было/стало stack vertically */
+        #results .flex.flex-col.md\:flex-row.gap-12 {
+            flex-direction: column !important;
+            gap: 1.5rem !important;
+        }
+        /* Arrow between было/стало: show on mobile too */
+        #results .hidden.md\:block {
+            display: block !important;
+            text-align: center;
+        }
+        /* Стало number: smaller on mobile */
+        #results .text-6xl {
+            font-size: 2.5rem !important;
+        }
+        #results .text-4xl {
+            font-size: 1.75rem !important;
+        }
+        /* Chart bars: reduce height */
+        .chart-container {
+            height: 5rem !important; /* h-20 */
+        }
+
+        /* --- 5. Cases slider section --- */
+        #cases-slider-section .rounded-2xl.overflow-hidden.shadow-xl img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: unset;
+        }
+        /* Right column tighter spacing */
+        #cases-slider-section .flex.flex-col.justify-center.py-6 {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        #cases-slider-section .space-y-4.mb-8 {
+            margin-bottom: 1rem;
+        }
+        #cases-slider-section blockquote {
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+        /* Slider arrows: smaller */
+        .slider-prev, .slider-next {
+            width: 2.5rem !important;  /* w-10 */
+            height: 2.5rem !important; /* h-10 */
+        }
+        /* Reduce gap between dots and arrows */
+        #cases-slider-section .flex.items-center.justify-center.gap-6 {
+            gap: 1rem;
+        }
+        .slider-dot {
+            width: 0.625rem;
+            height: 0.625rem;
+        }
+        /* Remove autoplay pulse animation on next arrow */
+        .slider-arrow-pulse {
+            animation: none !important;
+            box-shadow: 0 4px 15px rgba(0,74,198,0.3) !important;
+        }
+        /* Bottom padding for slider content */
+        .cases-slider-wrapper {
+            padding-bottom: 0.5rem;
+        }
+
+        /* --- 6. Testimonials --- */
+        .testimonial-card {
+            padding: 1.5rem !important; /* p-6 */
+        }
+        .testimonial-card p {
+            font-size: 0.875rem !important; /* text-sm */
+        }
+        /* Hide decorative quote mark on mobile */
+        .testimonial-card::before {
+            display: none !important;
+        }
+
+        /* --- 7. Urgency block --- */
+        section.max-w-7xl .bg-primary-container {
+            padding: 1.5rem !important; /* p-6 */
+        }
+        section.max-w-7xl .bg-primary-container h3 {
+            font-size: 1.25rem !important; /* text-xl */
+        }
+        section.max-w-7xl .bg-primary-container p.text-xl {
+            font-size: 1rem !important;
+        }
+        /* "02" counter smaller */
+        .urgency-number {
+            font-size: 2.25rem !important; /* text-4xl */
+        }
+        /* Stack urgency flex items vertically */
+        section.max-w-7xl .bg-primary-container .flex.flex-col.sm\:flex-row {
+            flex-direction: column !important;
+            align-items: center;
+            gap: 1.5rem !important;
+        }
+
+        /* --- 8. FAQ --- */
+        .faq-toggle span.font-bold {
+            font-size: 1rem !important; /* text-base */
+        }
+        .faq-toggle {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .faq-answer {
+            padding-left: 1rem;
+            padding-right: 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* --- 9. Contact form section --- */
+        #contact .bg-white.p-10 {
+            padding: 1.5rem !important; /* p-6 */
+        }
+        #contact .submit-btn {
+            width: 100% !important;
+        }
+        /* Input fields: prevent iOS zoom with 16px font, proper min-height */
+        #contact-form input {
+            min-height: 48px;
+            font-size: 16px !important; /* prevents iOS zoom */
+        }
+
+        /* --- 10. Footer --- */
+        footer .flex.flex-col.md\:flex-row {
+            flex-direction: column !important;
+            text-align: center;
+        }
+        footer .flex.flex-wrap.justify-center {
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        /* --- 11. Sticky bottom CTA --- */
+        .mobile-sticky-cta {
+            padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+        }
+
+        /* --- 12. Navigation (verify) --- */
+        /* Desktop CTA is already hidden md:block, desktop nav already hidden md:flex */
+        /* Hamburger is already md:hidden */
     }
 </style>
 <script id="tailwind-config">
@@ -967,12 +1202,12 @@
 <div class="bg-white p-10 rounded-lg shadow-xl border border-outline-variant/30 reveal">
 <form id="contact-form" class="space-y-6" novalidate>
 <div class="float-label-group">
-<input id="form-name" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-low outline-none" placeholder=" " type="text" required>
+<input id="form-name" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-low outline-none" placeholder=" " type="text" required autocomplete="name">
 <label for="form-name">Ваше имя</label>
 <div class="error-msg" id="name-error">Пожалуйста, введите ваше имя</div>
 </div>
 <div class="float-label-group">
-<input id="form-phone" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-low outline-none" placeholder=" " type="tel" required>
+<input id="form-phone" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-low outline-none" placeholder=" " type="tel" required inputmode="tel" autocomplete="tel">
 <label for="form-phone">Телефон</label>
 <div class="error-msg" id="phone-error">Пожалуйста, введите ваш телефон</div>
 </div>
@@ -1175,12 +1410,11 @@
             const answer = item.querySelector('.faq-answer');
             const chevron = item.querySelector('.faq-chevron');
 
-            // Set initial max-height for the open item
-            if (answer.classList.contains('open')) {
-                requestAnimationFrame(() => {
-                    answer.style.maxHeight = answer.scrollHeight + 'px';
-                });
-            }
+            // Ensure all items start closed
+            answer.classList.remove('open');
+            answer.style.maxHeight = '0';
+            if (chevron) chevron.classList.remove('rotated');
+            toggle.setAttribute('aria-expanded', 'false');
 
             toggle.addEventListener('click', () => {
                 const isOpen = answer.classList.contains('open');
